@@ -4,31 +4,30 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#111827">
-<title>SUSO — A VELVET FORM Concept</title>
-<meta name="description" content="SUSO is a fictional technology brand concept exploring product identity, visual storytelling and creative direction by VELVET FORM.">
+<meta name="theme-color" content="#241b18">
+
+<title>VELVET FORM — Independent Creative Practice</title>
+<meta name="description" content="VELVET FORM is an independent creative practice exploring product visualization, technology storytelling, visual production, and creative direction.">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
 
 <style>
 :root {
-  --navy: #111827;
-  --navy-light: #1b2436;
-  --blue: #18243a;
-  --violet: #6555f5;
-  --cyan: #00c8f0;
-  --lime: #c4f45b;
-  --white: #f5f4f0;
-  --muted: #a9afbd;
-  --black: #090d16;
+  --chocolate: #241b18;
+  --brown: #43221d;
+  --olive: #46532a;
+  --magenta: #a20d50;
+  --terracotta: #984817;
+  --cream: #f0e5d2;
+  --rose: #d58ca0;
+  --muted: #c7b49d;
+  --line: #f0e5d255;
 }
 
 * {
   box-sizing: border-box;
-  margin: 0;
-  padding: 0;
 }
 
 html {
@@ -36,11 +35,10 @@ html {
 }
 
 body {
-  background: var(--navy);
-  color: var(--white);
-  font-family: 'DM Sans', sans-serif;
-  line-height: 1.6;
-  overflow-x: hidden;
+  margin: 0;
+  background: var(--chocolate);
+  color: var(--cream);
+  font-family: "DM Sans", sans-serif;
 }
 
 a {
@@ -48,528 +46,574 @@ a {
   text-decoration: none;
 }
 
-.texture {
-  position: relative;
-  isolation: isolate;
-  overflow: hidden;
-}
+/* ----------------------------------
+   ANIMAL PRINT TEXTURE COLLECTION
+---------------------------------- */
 
-.texture::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  opacity: .17;
-}
-
-/* Zebra-inspired texture */
-.zebra::before {
-  background:
+/* Zebra: flowing organic stripes */
+.texture-zebra {
+  background-image:
     repeating-linear-gradient(
-      132deg,
+      128deg,
       transparent 0px,
-      transparent 13px,
-      rgba(255,255,255,.8) 14px,
       transparent 17px,
-      transparent 29px,
-      rgba(0,0,0,.8) 31px,
-      transparent 35px
+      rgba(240,229,210,.22) 18px,
+      rgba(240,229,210,.22) 20px,
+      transparent 23px,
+      transparent 35px,
+      rgba(36,27,24,.30) 37px,
+      transparent 42px
     );
-  opacity: .13;
+  background-blend-mode: soft-light;
 }
 
-/* Cheetah-inspired texture */
-.cheetah::before {
-  background:
-    radial-gradient(ellipse at 20% 30%, transparent 0 5px, rgba(8,10,18,.9) 6px 9px, transparent 10px),
-    radial-gradient(ellipse at 70% 65%, transparent 0 4px, rgba(8,10,18,.9) 5px 8px, transparent 9px),
-    radial-gradient(ellipse at 45% 80%, transparent 0 3px, rgba(8,10,18,.8) 4px 7px, transparent 8px),
-    radial-gradient(ellipse at 85% 20%, transparent 0 4px, rgba(8,10,18,.8) 5px 8px, transparent 9px);
-  background-size: 85px 75px, 105px 95px, 75px 90px, 110px 85px;
-  opacity: .23;
+/* Cheetah: irregular spots */
+.texture-cheetah {
+  background-image:
+    radial-gradient(ellipse at center, transparent 0 5px, rgba(36,27,24,.65) 6px 9px, transparent 10px),
+    radial-gradient(ellipse at center, rgba(36,27,24,.48) 0 3px, transparent 4px),
+    radial-gradient(ellipse at center, transparent 0 4px, rgba(240,229,210,.35) 5px 7px, transparent 8px);
+  background-size: 76px 65px, 53px 57px, 105px 87px;
+  background-position: 0 0, 24px 31px, 43px 12px;
+  background-blend-mode: soft-light;
 }
 
-/* Alligator-inspired embossed scales */
-.alligator::before {
-  background:
-    radial-gradient(ellipse at 50% 0%, transparent 0 17px, rgba(255,255,255,.45) 18px 19px, transparent 20px),
-    radial-gradient(ellipse at 50% 100%, transparent 0 17px, rgba(0,0,0,.8) 18px 20px, transparent 21px);
-  background-size: 42px 28px;
-  opacity: .28;
+/* Alligator: embossed overlapping scales */
+.texture-alligator {
+  background-image:
+    radial-gradient(ellipse at 50% 0%, transparent 0 18px, rgba(240,229,210,.30) 19px 20px, transparent 21px),
+    radial-gradient(ellipse at 50% 100%, transparent 0 18px, rgba(20,25,12,.50) 19px 21px, transparent 22px);
+  background-size: 44px 30px;
+  background-position: 0 0, 22px 15px;
+  background-blend-mode: soft-light;
+}
+
+/* Keep text and buttons above decorative treatments */
+.hero > *,
+.work > *,
+.services > *,
+.collaborate > *,
+.approach > *,
+.featured-work > *,
+.service-grid > * {
+  position: relative;
+}
+
+/* ----------------------------------
+   TOP NAVIGATION
+---------------------------------- */
+
+.topline {
+  padding: 12px 6%;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
 }
 
 header {
-  padding: 25px 7%;
+  padding: 25px 6%;
   display: flex;
-  justify-content: space-between;
   align-items: center;
-  border-bottom: 1px solid rgba(255,255,255,.1);
-  position: relative;
-  z-index: 2;
+  justify-content: space-between;
+  gap: 25px;
 }
 
 .logo {
-  font-size: 19px;
-  font-weight: 800;
-  letter-spacing: .2em;
+  font-family: "Playfair Display", serif;
+  font-size: 27px;
+  letter-spacing: 2px;
+  white-space: nowrap;
 }
 
-.logo span {
-  color: var(--cyan);
-}
-
-.back-link {
-  color: var(--muted);
-  font-size: 12px;
-  letter-spacing: .08em;
+nav {
+  display: flex;
+  gap: 28px;
+  font-size: 11px;
   text-transform: uppercase;
-  transition: color .25s;
+  letter-spacing: 1.5px;
 }
 
-.back-link:hover {
-  color: var(--lime);
+nav a,
+.text-link {
+  transition: color .2s ease;
 }
+
+nav a:hover,
+.text-link:hover {
+  color: var(--rose);
+}
+
+/* ----------------------------------
+   HERO
+---------------------------------- */
 
 .hero {
-  min-height: 620px;
-  padding: 110px 9% 100px;
-  display: flex;
+  min-height: 690px;
+  padding: 90px 8%;
+  background-color: var(--olive);
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
   align-items: center;
+  gap: 65px;
   position: relative;
-  background:
-    radial-gradient(circle at 82% 35%, rgba(101,85,245,.26), transparent 35%),
-    linear-gradient(120deg, #111827, #18243a);
+  overflow: hidden;
 }
 
-.hero::after {
-  content: "S";
+.hero::before {
+  content: "";
   position: absolute;
-  right: 7%;
-  top: 50%;
-  transform: translateY(-50%);
-  font-size: clamp(250px, 37vw, 530px);
-  line-height: 1;
-  font-weight: 800;
-  color: rgba(255,255,255,.025);
+  width: 550px;
+  height: 550px;
+  border: 1px solid #f0e5d220;
+  border-radius: 50%;
+  right: -170px;
+  top: -190px;
   pointer-events: none;
 }
 
-.hero-content {
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  line-height: 1.7;
+}
+
+h1, h2, h3, .display {
+  font-family: "Playfair Display", serif;
+  font-weight: 500;
+}
+
+h1 {
+  font-size: clamp(58px, 8vw, 112px);
+  line-height: .95;
+  margin: 25px 0;
   max-width: 750px;
+}
+
+h1 em {
+  color: #e2a5b6;
+}
+
+.intro {
+  max-width: 475px;
+  line-height: 1.9;
+  font-size: 15px;
+  color: #f0e5d2;
+}
+
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 32px;
+}
+
+.outline,
+.solid-link {
+  display: inline-block;
+  padding: 15px 21px;
+  border: 1px solid var(--cream);
+  font-size: 10px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  transition: .2s ease;
+}
+
+.outline:hover {
+  background: var(--cream);
+  color: var(--chocolate);
+}
+
+.solid-link {
+  background: var(--cream);
+  color: var(--chocolate);
+}
+
+.solid-link:hover {
+  background: var(--rose);
+  border-color: var(--rose);
+}
+
+/* Zebra print becomes the hero artwork's frame */
+.hero-art {
+  min-height: 440px;
+  border: 1px solid #f0e5d2a0;
+  outline: 1px solid #f0e5d280;
+  outline-offset: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 30px;
+  position: relative;
+  background-color: var(--brown);
+  background-image:
+    radial-gradient(ellipse at 50% 45%, #a20d5070, transparent 60%),
+    radial-gradient(ellipse at 75% 80%, #98481780, transparent 45%),
+    repeating-linear-gradient(
+      135deg,
+      transparent 0 10px,
+      rgba(240,229,210,.32) 11px 13px,
+      transparent 15px 25px
+    );
+  background-blend-mode: normal, normal, soft-light;
+}
+
+.hero-art::before,
+.hero-art::after {
+  content: "";
+  position: absolute;
+  border: 1px solid #f0e5d260;
+  border-radius: 50%;
+  width: 230px;
+  height: 230px;
+}
+
+.hero-art::after {
+  width: 290px;
+  height: 290px;
+}
+
+.hero-art span {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(42px, 5vw, 70px);
+  line-height: 1.02;
+  font-style: italic;
   position: relative;
   z-index: 1;
 }
 
-.eyebrow {
-  color: var(--cyan);
-  text-transform: uppercase;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: .25em;
-  margin-bottom: 24px;
+/* ----------------------------------
+   EDITORIAL TICKER
+---------------------------------- */
+
+.ticker {
+  overflow: hidden;
+  white-space: nowrap;
+  padding: 19px 0;
+  background-color: var(--cream);
+  background-image:
+    radial-gradient(ellipse at center, transparent 0 5px, rgba(36,27,24,.20) 6px 8px, transparent 9px);
+  background-size: 62px 48px;
+  color: var(--chocolate);
+  font-family: "Playfair Display", serif;
+  font-size: 18px;
+  letter-spacing: 2px;
+  text-align: center;
 }
 
-.hero h1 {
-  font-size: clamp(65px, 12vw, 145px);
-  line-height: .92;
-  letter-spacing: -.08em;
-  font-weight: 800;
-}
-
-.hero h1 span {
-  color: var(--lime);
-}
-
-.hero-description {
-  color: #c2c7d1;
-  max-width: 510px;
-  margin-top: 30px;
-  font-size: 16px;
-}
-
-.hero-meta {
-  display: flex;
-  gap: 35px;
-  flex-wrap: wrap;
-  margin-top: 42px;
-  color: var(--muted);
-  font-size: 10px;
-  text-transform: uppercase;
-  letter-spacing: .16em;
-}
+/* ----------------------------------
+   SHARED SECTIONS
+---------------------------------- */
 
 .section {
-  padding: 100px 9%;
-}
-
-.section-label {
-  color: var(--cyan);
-  font-size: 10px;
-  letter-spacing: .24em;
-  font-weight: 700;
-  text-transform: uppercase;
-  margin-bottom: 17px;
+  padding: 105px 8%;
 }
 
 .section-heading {
-  font-family: 'Playfair Display', serif;
-  font-size: clamp(36px, 5vw, 58px);
-  line-height: 1.12;
-  font-weight: 500;
-  max-width: 760px;
-}
-
-.section-copy {
-  color: var(--muted);
-  max-width: 670px;
-  margin-top: 22px;
-  font-size: 14px;
-}
-
-.intro {
-  background: var(--black);
-}
-
-.intro-grid {
-  display: grid;
-  grid-template-columns: 1.1fr .9fr;
-  gap: 70px;
-  align-items: center;
-}
-
-.intro-note {
-  padding: 35px;
-  background: var(--navy-light);
-  border: 1px solid rgba(255,255,255,.1);
-  border-left: 3px solid var(--violet);
-}
-
-.intro-note p {
-  color: #d1d5df;
-  font-size: 14px;
-}
-
-.intro-note strong {
-  display: block;
-  color: var(--lime);
-  font-size: 11px;
-  letter-spacing: .15em;
-  text-transform: uppercase;
-  margin-bottom: 15px;
-}
-
-.product-section {
-  background: var(--navy-light);
-}
-
-.product-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 15px;
-  margin-top: 50px;
-}
-
-.product-card {
-  min-height: 240px;
-  padding: 26px 22px;
-  background: #18243a;
-  border: 1px solid rgba(255,255,255,.1);
-  transition: transform .3s, border-color .3s;
-}
-
-.product-card:hover {
-  transform: translateY(-6px);
-  border-color: var(--cyan);
-}
-
-.product-card:nth-child(1) {
-  background-color: #6555f5;
-}
-
-.product-card:nth-child(2) {
-  background-color: #18243a;
-}
-
-.product-card:nth-child(3) {
-  background-color: #087f9a;
-}
-
-.product-card:nth-child(4) {
-  background-color: #28351b;
-}
-
-.product-card .number {
-  color: rgba(255,255,255,.65);
-  font-size: 10px;
-  letter-spacing: .15em;
-}
-
-.product-card h3 {
-  font-size: 24px;
-  margin-top: 65px;
-  letter-spacing: -.04em;
-}
-
-.product-card p {
-  color: rgba(255,255,255,.78);
-  font-size: 12px;
-  margin-top: 7px;
-}
-
-.campaign {
-  background: #6555f5;
-}
-
-.campaign .section-label {
-  color: var(--lime);
-}
-
-.campaign .section-copy {
-  color: rgba(255,255,255,.8);
-}
-
-.campaign-panel {
-  margin-top: 45px;
-  min-height: 280px;
-  padding: 55px;
-  background: #111827;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 30px;
-}
-
-.campaign-panel h3 {
-  font-size: clamp(30px, 5vw, 55px);
+  font-size: clamp(43px, 6vw, 76px);
   line-height: 1.05;
-  max-width: 550px;
+  margin: 15px 0 25px;
 }
 
-.campaign-panel h3 span {
-  color: var(--lime);
-}
-
-.campaign-mark {
-  font-size: 100px;
-  line-height: 1;
-  font-weight: 800;
-  color: var(--cyan);
-}
-
-.portfolio {
-  background: var(--black);
-}
-
-.project-list {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 22px;
-  margin-top: 50px;
-}
-
-.project {
-  display: grid;
-  grid-template-columns: 100px 1fr auto;
-  align-items: center;
-  gap: 30px;
-  padding: 30px;
-  background: var(--navy-light);
-  border: 1px solid rgba(255,255,255,.1);
-  transition: border-color .25s, transform .25s;
-}
-
-.project:hover {
-  border-color: var(--violet);
-  transform: translateY(-3px);
-}
-
-.project-number {
-  font-size: 34px;
-  font-weight: 800;
-  color: var(--violet);
-}
-
-.project-info h3 {
-  font-size: 20px;
-  margin-bottom: 6px;
-}
-
-.project-info p {
-  font-size: 12px;
+.section-intro {
+  max-width: 570px;
+  line-height: 1.9;
   color: var(--muted);
-  max-width: 540px;
+  font-size: 14px;
+  margin-bottom: 50px;
 }
 
-.project-tag {
-  display: inline-block;
-  margin-top: 12px;
-  color: var(--lime);
-  font-size: 9px;
-  letter-spacing: .14em;
-  text-transform: uppercase;
+/* ----------------------------------
+   SELECTED WORK — MAGENTA + CHEETAH
+---------------------------------- */
+
+.work {
+  background-color: var(--magenta);
+  background-image:
+    radial-gradient(ellipse at 20% 30%, transparent 0 6px, rgba(36,27,24,.48) 7px 10px, transparent 11px),
+    radial-gradient(ellipse at 70% 70%, transparent 0 5px, rgba(36,27,24,.40) 6px 9px, transparent 10px),
+    radial-gradient(ellipse at 45% 80%, rgba(240,229,210,.24) 0 3px, transparent 4px);
+  background-size: 88px 73px, 112px 91px, 65px 70px;
+  background-position: 0 0, 25px 35px, 48px 11px;
+  background-blend-mode: soft-light;
 }
 
-.project-button {
-  display: inline-flex;
-  justify-content: center;
+.work .section-intro {
+  color: #f5dce5;
+}
+
+.featured-work {
+  display: grid;
+  grid-template-columns: 1.05fr .95fr;
+  gap: 55px;
   align-items: center;
-  min-width: 135px;
-  padding: 13px 19px;
-  background: var(--lime);
-  color: #111827;
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: .06em;
-  text-transform: uppercase;
-  border: 1px solid var(--lime);
-  cursor: pointer;
-  transition: background .25s, color .25s;
 }
 
-.project-button:hover {
-  background: transparent;
-  color: var(--lime);
-}
-
-.video-project {
-  margin-top: 55px;
+/* Zebra-framed SUSO artwork */
+.work-art {
+  min-height: 440px;
+  display: grid;
+  place-items: center;
+  text-align: center;
   padding: 35px;
-  background: var(--navy-light);
-  border: 1px solid rgba(255,255,255,.1);
+  border: 1px solid #f0e5d280;
+  background-color: var(--chocolate);
+  background-image:
+    radial-gradient(circle at 50% 45%, #8d74c880, transparent 48%),
+    linear-gradient(145deg, #161c2b, #35225b 55%, #0a2735),
+    repeating-linear-gradient(
+      130deg,
+      transparent 0 16px,
+      rgba(240,229,210,.25) 17px 19px,
+      transparent 21px 34px
+    );
+  background-blend-mode: normal, normal, soft-light;
+  position: relative;
+  overflow: hidden;
 }
 
-.video-project h3 {
-  font-size: 22px;
-  margin-bottom: 8px;
+.work-art::before {
+  content: "";
+  position: absolute;
+  width: 280px;
+  height: 280px;
+  border: 1px solid #e9d9ff70;
+  border-radius: 50%;
 }
 
-.video-project p {
-  color: var(--muted);
-  font-size: 12px;
+.work-art span {
+  font-family: "Playfair Display", serif;
+  font-size: clamp(65px, 9vw, 110px);
+  color: #e5dafa;
+  letter-spacing: 7px;
+  position: relative;
+}
+
+.work-copy h3 {
+  font-size: 58px;
+  margin: 12px 0;
+}
+
+.work-copy p {
+  line-height: 1.9;
+  font-size: 14px;
+  max-width: 450px;
+  color: #f5dce5;
+}
+
+.project-label {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 8px 11px;
+  border: 1px solid #f0e5d280;
+  font-size: 9px;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+}
+
+/* ----------------------------------
+   CAPABILITIES — TERRACOTTA
+---------------------------------- */
+
+.services {
+  background-color: var(--terracotta);
+  background-image:
+    radial-gradient(ellipse at center, transparent 0 5px, rgba(36,27,24,.30) 6px 9px, transparent 10px),
+    radial-gradient(ellipse at center, rgba(240,229,210,.20) 0 3px, transparent 4px);
+  background-size: 85px 75px, 57px 65px;
+  background-position: 0 0, 30px 24px;
+  background-blend-mode: soft-light;
+}
+
+.service-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1px;
+  background: #f0e5d270;
+  border: 1px solid #f0e5d270;
+}
+
+.service {
+  background-color: var(--terracotta);
+  background-image:
+    repeating-linear-gradient(
+      135deg,
+      transparent 0 28px,
+      rgba(240,229,210,.10) 29px 30px,
+      transparent 32px 50px
+    );
+  padding: 40px;
+  min-height: 220px;
+}
+
+.service h3 {
+  font-size: 30px;
+  margin: 14px 0;
+}
+
+.service p {
+  font-size: 13px;
+  line-height: 1.8;
+  max-width: 390px;
+}
+
+/* ----------------------------------
+   APPROACH — CREAM + ZEBRA DETAILS
+---------------------------------- */
+
+.approach {
+  background-color: var(--cream);
+  background-image:
+    repeating-linear-gradient(
+      125deg,
+      transparent 0 40px,
+      rgba(67,34,29,.055) 41px 43px,
+      transparent 45px 70px
+    );
+  color: var(--chocolate);
+  display: grid;
+  grid-template-columns: .8fr 1.2fr;
+  gap: 70px;
+  align-items: start;
+}
+
+.approach .section-heading {
+  font-size: clamp(43px, 5vw, 65px);
+}
+
+.approach-copy {
+  font-size: 15px;
+  line-height: 2;
+  max-width: 650px;
+}
+
+.approach-copy p {
+  margin-top: 0;
   margin-bottom: 22px;
 }
 
-.video-project video {
-  display: block;
-  width: 100%;
-  max-height: 620px;
-  background: #080b12;
+/* ----------------------------------
+   COLLABORATION — OLIVE ALLIGATOR
+---------------------------------- */
+
+.collaborate {
+  background-color: var(--olive);
+  background-image:
+    radial-gradient(ellipse at 50% 0%, transparent 0 22px, rgba(240,229,210,.25) 23px 24px, transparent 25px),
+    radial-gradient(ellipse at 50% 100%, transparent 0 22px, rgba(20,25,12,.42) 23px 25px, transparent 26px);
+  background-size: 52px 36px;
+  background-position: 0 0, 26px 18px;
+  background-blend-mode: soft-light;
+  text-align: center;
+  padding: 110px 8%;
 }
 
-.disclosure {
-  background: var(--navy-light);
-  border-left: 3px solid var(--cyan);
-  padding: 25px 30px;
-  margin-top: 55px;
+.collaborate .section-heading {
+  max-width: 850px;
+  margin: 20px auto;
 }
 
-.disclosure strong {
-  display: block;
-  color: var(--cyan);
-  text-transform: uppercase;
-  letter-spacing: .15em;
-  font-size: 10px;
-  margin-bottom: 10px;
+.collaborate p {
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.9;
+  font-size: 14px;
 }
 
-.disclosure p {
-  color: var(--muted);
-  font-size: 12px;
+.collaborate .button-row {
+  justify-content: center;
 }
+
+/* ----------------------------------
+   FOOTER
+---------------------------------- */
 
 footer {
-  padding: 45px 9%;
-  background: #080b12;
+  padding: 55px 8%;
+  background: var(--black, #171514);
   display: flex;
   justify-content: space-between;
-  gap: 25px;
+  gap: 35px;
   flex-wrap: wrap;
+}
+
+footer p {
+  font-size: 12px;
+  line-height: 1.9;
   color: var(--muted);
-  font-size: 11px;
 }
 
-footer strong {
-  color: var(--white);
-  letter-spacing: .15em;
+.footer-note {
+  font-size: 9px;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-top: 35px;
 }
 
-@media (max-width: 850px) {
-  .intro-grid {
-    grid-template-columns: 1fr;
-    gap: 35px;
+/* ----------------------------------
+   RESPONSIVE DESIGN
+---------------------------------- */
+
+@media (max-width: 760px) {
+  .topline {
+    flex-direction: column;
+    gap: 7px;
   }
 
-  .product-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .project {
-    grid-template-columns: 60px 1fr;
-  }
-
-  .project-button {
-    grid-column: 2;
-    justify-self: start;
-  }
-
-  .campaign-panel {
-    padding: 35px;
-  }
-
-  .campaign-mark {
-    font-size: 65px;
-  }
-}
-
-@media (max-width: 540px) {
   header {
-    padding: 20px 6%;
+    align-items: flex-start;
+    gap: 20px;
+    flex-direction: column;
+  }
+
+  nav {
+    gap: 15px;
+    flex-wrap: wrap;
+  }
+
+  .hero,
+  .featured-work,
+  .approach {
+    grid-template-columns: 1fr;
   }
 
   .hero {
-    min-height: 530px;
-    padding: 85px 7%;
+    padding: 70px 7%;
+    gap: 55px;
+  }
+
+  .hero-art {
+    min-height: 300px;
   }
 
   .section {
     padding: 75px 7%;
   }
 
-  .product-grid {
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
+  .work-art {
+    min-height: 300px;
   }
 
-  .product-card {
-    min-height: 190px;
-    padding: 18px;
+  .service-grid {
+    grid-template-columns: 1fr;
   }
 
-  .product-card h3 {
-    margin-top: 45px;
-    font-size: 20px;
+  .service {
+    min-height: auto;
   }
 
-  .campaign-panel {
-    display: block;
+  .collaborate {
+    padding: 80px 7%;
   }
 
-  .campaign-mark {
-    margin-top: 30px;
-  }
-
-  .project {
-    padding: 22px;
-    gap: 16px;
-  }
-
-  .project-number {
-    font-size: 26px;
-  }
-
-  .project-info h3 {
-    font-size: 17px;
+  footer {
+    flex-direction: column;
   }
 }
 </style>
@@ -577,194 +621,215 @@ footer strong {
 
 <body>
 
+<div class="topline">
+  <span>VELVET FORM · Independent Creative Practice</span>
+  <span>Visual Culture · Objects · Ideas · Technology</span>
+</div>
+
 <header>
-  <a class="logo" href="index.html">VELVET<span> FORM</span></a>
-  <a class="back-link" href="index.html">← Back to VELVET FORM</a>
+  <a class="logo" href="#">VELVET FORM</a>
+
+  <nav aria-label="Main navigation">
+    <a href="#work">Work</a>
+    <a href="#about">Approach</a>
+    <a href="#services">Capabilities</a>
+    <a href="#contact">Collaborate</a>
+  </nav>
 </header>
 
 <main>
 
-<section class="hero texture zebra">
-  <div class="hero-content">
-    <p class="eyebrow">An independent technology concept</p>
-    <h1>Meet<br><span>SUSO.</span></h1>
-    <p class="hero-description">
-      A fictional technology brand exploring the intersection of
-      product identity, modern design, and visual storytelling.
-      Created as an independent creative direction and production
-      case study by VELVET FORM.
-    </p>
-    <div class="hero-meta">
-      <span>Brand Identity</span>
-      <span>Product Visualization</span>
-      <span>Creative Production</span>
-    </div>
-  </div>
-</section>
-
-<section class="section intro">
-  <div class="intro-grid">
+  <section class="hero texture-alligator">
     <div>
-      <p class="section-label">01 / The Concept</p>
-      <h2 class="section-heading">Technology with a point of view.</h2>
-      <p class="section-copy">
-        SUSO was imagined as a contemporary technology brand with
-        a visual language built around simplicity, individuality,
-        and creative possibility.
+      <div class="eyebrow">Independent thinking. Creative expression.</div>
+
+      <h1>Ideas take <em>form.</em></h1>
+
+      <p class="intro">
+        VELVET FORM is an independent creative practice exploring
+        product visualization, visual storytelling, and the many
+        ways an idea can become an experience.
       </p>
-      <p class="section-copy">
-        The project explores how a product can become more than
-        a collection of specifications. It can have a recognizable
-        identity, a distinct visual world, and a story worth sharing.
-      </p>
+
+      <div class="button-row">
+        <a class="outline" href="#work">Explore selected work ↗</a>
+        <a class="solid-link" href="#contact">Explore collaboration ↗</a>
+      </div>
     </div>
 
-    <div class="intro-note texture cheetah">
-      <strong>Creative direction</strong>
+    <div class="hero-art">
+      <span>Artistry<br>in every<br>detail.</span>
+    </div>
+  </section>
+
+  <div class="ticker">
+    CREATIVE THINKING · VISUAL STORYTELLING · PRODUCT PERSPECTIVE ·
+  </div>
+
+  <section class="section work" id="work">
+    <div class="eyebrow">01 / Selected work</div>
+
+    <h2 class="section-heading">A study in possibility.</h2>
+
+    <p class="section-intro">
+      An evolving collection of independent concepts and visual
+      explorations. Each project is an opportunity to interpret
+      an idea through a distinct creative lens.
+    </p>
+
+    <div class="featured-work">
+      <div class="work-art">
+        <span>SUSO</span>
+      </div>
+
+      <div class="work-copy">
+        <div class="eyebrow">Featured conceptual project</div>
+
+        <h3>SUSO</h3>
+
+        <p>
+          A fictional technology brand developed as an independent
+          creative exploration. The project brings together brand
+          identity, product concepts, visual comparisons, and
+          editorial-style technology storytelling.
+        </p>
+
+        <p>
+          Created to explore how technology products can be
+          introduced through thoughtful visual direction and
+          engaging creative presentation.
+        </p>
+
+        <a class="outline" href="suso.html">
+          Explore the case study ↗
+        </a>
+
+        <div>
+          <span class="project-label">Independent concept · Fictional brand</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section services" id="services">
+    <div class="eyebrow">02 / Creative capabilities</div>
+
+    <h2 class="section-heading">What takes shape here.</h2>
+
+    <p class="section-intro">
+      Creative services designed to help products, ideas, and
+      experiences communicate with greater visual intention.
+    </p>
+
+    <div class="service-grid">
+      <div class="service">
+        <div class="eyebrow">01</div>
+        <h3>Visual Production</h3>
+        <p>
+          Product-focused visuals, promotional video concepts,
+          motion-led assets, and visual comparisons.
+        </p>
+      </div>
+
+      <div class="service">
+        <div class="eyebrow">02</div>
+        <h3>Technology Storytelling</h3>
+        <p>
+          Product narratives, conceptual reviews, feature
+          explainers, and editorial-style presentations.
+        </p>
+      </div>
+
+      <div class="service">
+        <div class="eyebrow">03</div>
+        <h3>Creative Campaigns</h3>
+        <p>
+          Campaign concepts, product launch visuals, digital
+          promotional assets, and connected creative ideas.
+        </p>
+      </div>
+
+      <div class="service">
+        <div class="eyebrow">04</div>
+        <h3>Creative Direction</h3>
+        <p>
+          Visual concepts, art direction, brand exploration,
+          and the development of distinctive creative worlds.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section approach" id="about">
+    <div>
+      <div class="eyebrow">03 / The approach</div>
+      <h2 class="section-heading">Curiosity is part of the process.</h2>
+    </div>
+
+    <div class="approach-copy">
       <p>
-        A bold visual system combining deep navy, electric violet,
-        vivid cyan, and acid lime. The direction pairs futuristic
-        technology references with expressive editorial styling.
+        VELVET FORM is built around the belief that products can
+        be presented as more than a list of features. Design,
+        atmosphere, function, and the experience surrounding an
+        object all contribute to its story.
+      </p>
+
+      <p>
+        The practice is interested in exploring those details:
+        how something looks, how it works, what makes it distinct,
+        and how thoughtful creative choices can help an audience
+        connect with it.
+      </p>
+
+      <p>
+        The work is developing through independent concepts,
+        visual experiments, and opportunities to collaborate
+        with brands and creative teams.
       </p>
     </div>
-  </div>
-</section>
+  </section>
 
-<section class="section product-section">
-  <p class="section-label">02 / Product Family</p>
-  <h2 class="section-heading">One identity.<br>Multiple expressions.</h2>
-  <p class="section-copy">
-    A conceptual product family developed to explore how a
-    consistent brand identity can extend across different
-    product categories and audiences.
-  </p>
+  <section class="collaborate" id="contact">
+    <div class="eyebrow">04 / Brand partnerships &amp; creative inquiries</div>
 
-  <div class="product-grid">
-    <article class="product-card texture cheetah">
-      <span class="number">01 / EVERYDAY</span>
-      <h3>SUSO ONE</h3>
-      <p>Everyday creativity.</p>
-    </article>
+    <h2 class="section-heading">
+      Let's explore what your product could become.
+    </h2>
 
-    <article class="product-card texture zebra">
-      <span class="number">02 / EXPANDED</span>
-      <h3>SUSO ONE+</h3>
-      <p>Expanded possibilities.</p>
-    </article>
-
-    <article class="product-card texture alligator">
-      <span class="number">03 / LIGHT</span>
-      <h3>SUSO AIR</h3>
-      <p>Designed around simplicity.</p>
-    </article>
-
-    <article class="product-card texture alligator">
-      <span class="number">04 / PERFORMANCE</span>
-      <h3>SUSO PRO</h3>
-      <p>Made for ambitious ideas.</p>
-    </article>
-  </div>
-</section>
-
-<section class="section campaign texture cheetah">
-  <p class="section-label">03 / Campaign Direction</p>
-  <h2 class="section-heading">A visual world built to be recognized.</h2>
-  <p class="section-copy">
-    From product introductions to comparison storytelling,
-    the campaign direction uses color, composition, typography,
-    and motion to create a recognizable brand experience.
-  </p>
-
-  <div class="campaign-panel texture zebra">
-    <h3>Make room for<br><span>what's next.</span></h3>
-    <div class="campaign-mark">S.</div>
-  </div>
-</section>
-
-<section class="section portfolio">
-  <p class="section-label">04 / Selected Creative Work</p>
-  <h2 class="section-heading">Explore the SUSO project.</h2>
-  <p class="section-copy">
-    Three independent creative pieces exploring brand identity,
-    product storytelling, and visual advertising.
-  </p>
-
-  <div class="project-list">
-
-    <article class="project texture alligator">
-      <div class="project-number">01</div>
-      <div class="project-info">
-        <h3>Brand Identity &amp; Creative Direction</h3>
-        <p>
-          The visual identity, creative direction, and conceptual
-          brand presentation introducing the SUSO world.
-        </p>
-        <span class="project-tag">Brand Identity / Presentation</span>
-      </div>
-      <a
-        class="project-button"
-        href="https://canva.link/38aspdl7q9cd0sy"
-        target="_blank"
-        rel="noopener noreferrer"
-      >View Project ↗</a>
-    </article>
-
-    <article class="project texture cheetah">
-      <div class="project-number">02</div>
-      <div class="project-info">
-        <h3>SUSO ONE vs. ONE+ Product Comparison</h3>
-        <p>
-          A visual comparison exploring two fictional product
-          variations through positioning, features, and
-          distinct creative messaging.
-        </p>
-        <span class="project-tag">Product Storytelling / Visual Comparison</span>
-      </div>
-      <a
-        class="project-button"
-        href="SUSO%20ONE%20vs%20ONE%2B%20%20PRODUCT%20COMPARISON%20(1).pdf"
-        target="_blank"
-        rel="noopener noreferrer"
-      >View Project ↗</a>
-    </article>
-
-  </div>
-
-  <div class="video-project texture zebra">
-    <h3>03 / SUSO ONE — Product Launch Commercial</h3>
     <p>
-      A short-form conceptual product advertisement exploring
-      cinematic product presentation and motion.
+      VELVET FORM is open to product seeding, gifted product
+      exploration, paid creative collaborations, and select
+      brand partnerships. Have a product or an idea in mind?
+      Let's start a conversation.
     </p>
 
-    <video controls playsinline preload="metadata">
-      <source
-        src="SUSO%20ONE%20_%20PRODUCT%20LAUNCH%20COMMERCIAL%20(1).mp4"
-        type="video/mp4"
-      >
-      Your browser does not support this video.
-    </video>
-  </div>
-
-  <div class="disclosure">
-    <strong>Project disclosure</strong>
-    <p>
-      SUSO is a fictional, independently developed brand concept.
-      The products shown are conceptual and are not commercially
-      available products. This work was not commissioned by a
-      technology company and does not represent physical product
-      testing or an actual brand partnership.
-    </p>
-  </div>
-</section>
+    <div class="button-row">
+      <a class="outline" href="mailto:shamelesslyfaceless@gmail.com">
+        Start a conversation ↗
+      </a>
+    </div>
+  </section>
 
 </main>
 
 <footer>
-  <strong>VELVET FORM</strong>
-  <span>Independent Creative Practice</span>
-  <span>Technology · Visual Culture · Creative Production</span>
-  <span>© 2026 VELVET FORM</span>
+  <div>
+    <div class="logo">VELVET FORM</div>
+    <p>Independent creative practice.</p>
+    <div class="footer-note">
+      Visual culture · Product storytelling · Creative production
+    </div>
+  </div>
+
+  <div>
+    <div class="eyebrow">Creative services &amp; partnerships</div>
+    <p>
+      Product seeding<br>
+      Creative collaborations<br>
+      Visual production<br>
+      Brand inquiries
+    </p>
+  </div>
 </footer>
 
 </body>
