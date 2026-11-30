@@ -1,29 +1,39 @@
 
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#241b18">
-  <title>VELVET FORM — Independent Creative House</title>
-  <meta name="description" content="VELVET FORM is an independent creative house exploring visual culture, creative production, and technology storytelling.">
+
+  <title>VELVET FORM — Independent Creative Practice</title>
+  <meta name="description" content="VELVET FORM is an independent creative practice exploring product visualization, technology storytelling, visual production, and creative direction.">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
+
   <style>
     :root {
-      --chocolate: #43221d;
-      --black: #171514;
+      --chocolate: #241b18;
+      --brown: #43221d;
       --olive: #46532a;
       --magenta: #a20d50;
       --terracotta: #984817;
-      --cream: #d8c5a6;
-      --rose: #a85c69;
+      --cream: #f0e5d2;
+      --rose: #d58ca0;
+      --muted: #c7b49d;
+      --line: #f0e5d255;
     }
 
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
-    html { scroll-behavior: smooth; }
+    html {
+      scroll-behavior: smooth;
+    }
 
     body {
       margin: 0;
@@ -32,13 +42,17 @@
       font-family: "DM Sans", sans-serif;
     }
 
-    a { color: inherit; text-decoration: none; }
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
 
     .topline {
       padding: 12px 6%;
-      border-bottom: 1px solid #a85c6960;
+      border-bottom: 1px solid var(--line);
       display: flex;
       justify-content: space-between;
+      gap: 15px;
       font-size: 10px;
       letter-spacing: 2px;
       text-transform: uppercase;
@@ -49,264 +63,629 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 25px;
     }
 
     .logo {
       font-family: "Playfair Display", serif;
       font-size: 27px;
       letter-spacing: 2px;
+      white-space: nowrap;
     }
 
     nav {
       display: flex;
       gap: 28px;
-      font-size: 12px;
+      font-size: 11px;
       text-transform: uppercase;
-      letter-spacing: 1px;
+      letter-spacing: 1.5px;
     }
 
-    nav a:hover { color: #d58ca0; }
+    nav a,
+    .text-link {
+      transition: color .2s ease;
+    }
+
+    nav a:hover,
+    .text-link:hover {
+      color: var(--rose);
+    }
 
     .hero {
-      min-height: 650px;
-      padding: 75px 8%;
+      min-height: 690px;
+      padding: 90px 8%;
       background: var(--olive);
       display: grid;
       grid-template-columns: 1.1fr .9fr;
       align-items: center;
-      gap: 50px;
+      gap: 65px;
       position: relative;
       overflow: hidden;
     }
 
-    .eyebrow {
-      font-size: 11px;
-      letter-spacing: 3px;
-      text-transform: uppercase;
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 550px;
+      height: 550px;
+      border: 1px solid #f0e5d220;
+      border-radius: 50%;
+      right: -170px;
+      top: -190px;
+      pointer-events: none;
     }
 
-    h1, h2, h3 {
+    .eyebrow {
+      font-size: 10px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      line-height: 1.7;
+    }
+
+    h1, h2, h3, .display {
       font-family: "Playfair Display", serif;
       font-weight: 500;
     }
 
     h1 {
-      font-size: clamp(55px, 8vw, 105px);
-      line-height: .98;
+      font-size: clamp(58px, 8vw, 112px);
+      line-height: .95;
       margin: 25px 0;
+      max-width: 750px;
     }
 
-    h1 em { color: #e2a5b6; }
+    h1 em {
+      color: #e2a5b6;
+    }
 
     .intro {
-      max-width: 440px;
-      line-height: 1.8;
+      max-width: 475px;
+      line-height: 1.9;
       font-size: 15px;
+      color: #f0e5d2;
     }
 
-    .outline {
+    .button-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 32px;
+    }
+
+    .outline,
+    .solid-link {
       display: inline-block;
-      margin-top: 25px;
-      padding: 15px 22px;
+      padding: 15px 21px;
       border: 1px solid var(--cream);
-      font-size: 11px;
+      font-size: 10px;
       letter-spacing: 2px;
       text-transform: uppercase;
+      transition: .2s ease;
+    }
+
+    .outline:hover {
+      background: var(--cream);
+      color: var(--chocolate);
+    }
+
+    .solid-link {
+      background: var(--cream);
+      color: var(--chocolate);
+    }
+
+    .solid-link:hover {
+      background: var(--rose);
+      border-color: var(--rose);
     }
 
     .hero-art {
-      min-height: 420px;
-      border: 1px solid #d8c5a680;
-      outline: 1px solid #d8c5a680;
-      outline-offset: 9px;
+      min-height: 440px;
+      border: 1px solid #f0e5d280;
+      outline: 1px solid #f0e5d280;
+      outline-offset: 10px;
       display: flex;
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 25px;
+      padding: 30px;
+      position: relative;
       background:
-        radial-gradient(ellipse at center, #a20d5060, transparent 65%),
+        radial-gradient(ellipse at 50% 45%, #a20d5070, transparent 60%),
+        radial-gradient(ellipse at 75% 80%, #98481780, transparent 45%),
         repeating-linear-gradient(135deg, #ffffff08 0 2px, transparent 2px 12px);
+    }
+
+    .hero-art::before,
+    .hero-art::after {
+      content: "";
+      position: absolute;
+      border: 1px solid #f0e5d260;
+      border-radius: 50%;
+      width: 230px;
+      height: 230px;
+    }
+
+    .hero-art::after {
+      width: 290px;
+      height: 290px;
     }
 
     .hero-art span {
       font-family: "Playfair Display", serif;
-      font-size: clamp(35px, 5vw, 65px);
-      line-height: 1.05;
+      font-size: clamp(42px, 5vw, 70px);
+      line-height: 1.02;
       font-style: italic;
+      position: relative;
+      z-index: 1;
+    }
+
+    .ticker {
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 19px 0;
+      background: var(--cream);
+      color: var(--chocolate);
+      font-family: "Playfair Display", serif;
+      font-size: 18px;
+      letter-spacing: 2px;
+      text-align: center;
     }
 
     .section {
-      padding: 100px 8%;
+      padding: 105px 8%;
     }
 
     .section-heading {
-      font-size: clamp(42px, 6vw, 70px);
-      margin: 12px 0 35px;
+      font-size: clamp(43px, 6vw, 76px);
+      line-height: 1.05;
+      margin: 15px 0 25px;
+    }
+
+    .section-intro {
+      max-width: 570px;
+      line-height: 1.9;
+      color: var(--muted);
+      font-size: 14px;
+      margin-bottom: 50px;
     }
 
     .work {
       background: var(--magenta);
     }
 
-    .work-card {
+    .work .section-intro {
+      color: #f5dce5;
+    }
+
+    .featured-work {
       display: grid;
-      grid-template-columns: 1.1fr .9fr;
-      gap: 45px;
+      grid-template-columns: 1.05fr .95fr;
+      gap: 55px;
       align-items: center;
     }
 
-    .work-image {
-      min-height: 350px;
-      background:
-        linear-gradient(145deg, #161c2b, #35225b 55%, #0a2735);
-      border: 1px solid #e9c5d580;
+    .work-art {
+      min-height: 440px;
       display: grid;
       place-items: center;
       text-align: center;
-      padding: 30px;
+      padding: 35px;
+      border: 1px solid #f0e5d280;
+      background:
+        radial-gradient(circle at 50% 45%, #8d74c880, transparent 48%),
+        linear-gradient(145deg, #161c2b, #35225b 55%, #0a2735);
+      position: relative;
+      overflow: hidden;
     }
 
-    .work-image span {
+    .work-art::before {
+      content: "";
+      position: absolute;
+      width: 280px;
+      height: 280px;
+      border: 1px solid #e9d9ff70;
+      border-radius: 50%;
+    }
+
+    .work-art span {
       font-family: "Playfair Display", serif;
-      font-size: 60px;
-      color: #d9d0ec;
-      letter-spacing: 5px;
+      font-size: clamp(65px, 9vw, 110px);
+      color: #e5dafa;
+      letter-spacing: 7px;
+      position: relative;
     }
 
-    .work-copy h3 { font-size: 48px; margin: 12px 0; }
-    .work-copy p { line-height: 1.8; max-width: 430px; }
+    .work-copy h3 {
+      font-size: 58px;
+      margin: 12px 0;
+    }
 
-    .services { background: var(--terracotta); }
+    .work-copy p {
+      line-height: 1.9;
+      font-size: 14px;
+      max-width: 450px;
+      color: #f5dce5;
+    }
+
+    .project-label {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 8px 11px;
+      border: 1px solid #f0e5d280;
+      font-size: 9px;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+    }
+
+    .services {
+      background: var(--terracotta);
+    }
 
     .service-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 1px;
-      background: #d8c5a660;
-      border: 1px solid #d8c5a660;
+      background: #f0e5d270;
+      border: 1px solid #f0e5d270;
     }
 
     .service {
       background: var(--terracotta);
-      padding: 35px;
-      min-height: 180px;
+      padding: 40px;
+      min-height: 220px;
     }
 
-    .service h3 { font-size: 27px; margin: 10px 0; }
-    .service p { font-size: 13px; line-height: 1.7; }
+    .service h3 {
+      font-size: 30px;
+      margin: 14px 0;
+    }
+
+    .service p {
+      font-size: 13px;
+      line-height: 1.8;
+      max-width: 390px;
+    }
+
+    .approach {
+      background: var(--cream);
+      color: var(--chocolate);
+      display: grid;
+      grid-template-columns: .8fr 1.2fr;
+      gap: 70px;
+      align-items: start;
+    }
+
+    .approach .section-heading {
+      font-size: clamp(43px, 5vw, 65px);
+    }
+
+    .approach-copy {
+      font-size: 15px;
+      line-height: 2;
+      max-width: 650px;
+    }
+
+    .approach-copy p {
+      margin-top: 0;
+      margin-bottom: 22px;
+    }
+
+    .collaborate {
+      background: var(--olive);
+      text-align: center;
+      padding: 110px 8%;
+    }
+
+    .collaborate .section-heading {
+      max-width: 850px;
+      margin: 20px auto;
+    }
+
+    .collaborate p {
+      max-width: 600px;
+      margin: 0 auto;
+      line-height: 1.9;
+      font-size: 14px;
+    }
+
+    .collaborate .button-row {
+      justify-content: center;
+    }
 
     footer {
       padding: 55px 8%;
-      background: var(--black);
+      background: var(--black, #171514);
       display: flex;
       justify-content: space-between;
-      gap: 30px;
+      gap: 35px;
       flex-wrap: wrap;
     }
 
-    footer p { font-size: 12px; line-height: 1.8; }
+    footer p {
+      font-size: 12px;
+      line-height: 1.9;
+      color: var(--muted);
+    }
+
+    .footer-note {
+      font-size: 9px;
+      letter-spacing: 1.8px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 35px;
+    }
 
     @media (max-width: 760px) {
-      header { align-items: flex-start; gap: 20px; flex-direction: column; }
-      nav { gap: 15px; flex-wrap: wrap; }
-      .hero, .work-card { grid-template-columns: 1fr; }
-      .hero { padding: 65px 7%; }
-      .hero-art { min-height: 280px; }
-      .section { padding: 70px 7%; }
-      .service-grid { grid-template-columns: 1fr; }
-      footer { flex-direction: column; }
+      .topline {
+        flex-direction: column;
+        gap: 7px;
+      }
+
+      header {
+        align-items: flex-start;
+        gap: 20px;
+        flex-direction: column;
+      }
+
+      nav {
+        gap: 15px;
+        flex-wrap: wrap;
+      }
+
+      .hero,
+      .featured-work,
+      .approach {
+        grid-template-columns: 1fr;
+      }
+
+      .hero {
+        padding: 70px 7%;
+        gap: 55px;
+      }
+
+      .hero-art {
+        min-height: 300px;
+      }
+
+      .section {
+        padding: 75px 7%;
+      }
+
+      .work-art {
+        min-height: 300px;
+      }
+
+      .service-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .service {
+        min-height: auto;
+      }
+
+      .collaborate {
+        padding: 80px 7%;
+      }
+
+      footer {
+        flex-direction: column;
+      }
     }
   </style>
 </head>
+
 <body>
 
   <div class="topline">
-    <span>Independent Creative House</span>
-    <span>Art · Objects · Ideas · Technology</span>
+    <span>VELVET FORM · Independent Creative Practice</span>
+    <span>Visual Culture · Objects · Ideas · Technology</span>
   </div>
 
   <header>
     <a class="logo" href="#">VELVET FORM</a>
-    <nav>
+
+    <nav aria-label="Main navigation">
       <a href="#work">Work</a>
-      <a href="#about">About</a>
-      <a href="#services">Services</a>
-      <a href="#contact">Contact</a>
+      <a href="#about">Approach</a>
+      <a href="#services">Capabilities</a>
+      <a href="#contact">Collaborate</a>
     </nav>
   </header>
 
   <main>
-    <section class="hero" id="about">
+
+    <section class="hero">
       <div>
-        <div class="eyebrow">A creative practice without a fixed mold</div>
+        <div class="eyebrow">Independent thinking. Creative expression.</div>
+
         <h1>Ideas take <em>form.</em></h1>
+
         <p class="intro">
-          An independent creative house exploring visual culture,
-          product storytelling, and the art of bringing ideas to life.
+          VELVET FORM is an independent creative practice exploring
+          product visualization, visual storytelling, and the many
+          ways an idea can become an experience.
         </p>
-        <a class="outline" href="#work">Explore selected work ↗</a>
+
+        <div class="button-row">
+          <a class="outline" href="#work">Explore selected work ↗</a>
+          <a class="solid-link" href="#contact">Explore collaboration ↗</a>
+        </div>
       </div>
+
       <div class="hero-art">
         <span>Artistry<br>in every<br>detail.</span>
       </div>
     </section>
 
+    <div class="ticker">
+      CREATIVE THINKING · VISUAL STORYTELLING · PRODUCT PERSPECTIVE ·
+    </div>
+
     <section class="section work" id="work">
       <div class="eyebrow">01 / Selected work</div>
+
       <h2 class="section-heading">A study in possibility.</h2>
-      <div class="work-card">
-        <div class="work-image"><span>SUSO</span></div>
+
+      <p class="section-intro">
+        An evolving collection of independent concepts and visual
+        explorations. Each project is an opportunity to interpret
+        an idea through a distinct creative lens.
+      </p>
+
+      <div class="featured-work">
+        <div class="work-art">
+          <span>SUSO</span>
+        </div>
+
         <div class="work-copy">
-          <div class="eyebrow">Conceptual brand project</div>
+          <div class="eyebrow">Featured conceptual project</div>
+
           <h3>SUSO</h3>
+
           <p>
-            An independently developed fictional technology brand.
-            A creative exploration of product identity, visual campaigns,
-            and technology storytelling.
+            A fictional technology brand developed as an independent
+            creative exploration. The project brings together brand
+            identity, product concepts, visual comparisons, and
+            editorial-style technology storytelling.
           </p>
-          <a class="outline" href="suso.html">Explore the case study ↗</a>
+
+          <p>
+            Created to explore how technology products can be
+            introduced through thoughtful visual direction and
+            engaging creative presentation.
+          </p>
+
+          <a class="outline" href="suso.html">
+            Explore the case study ↗
+          </a>
+
+          <div>
+            <span class="project-label">Independent concept · Fictional brand</span>
+          </div>
         </div>
       </div>
     </section>
 
     <section class="section services" id="services">
-      <div class="eyebrow">02 / The creative practice</div>
+      <div class="eyebrow">02 / Creative capabilities</div>
+
       <h2 class="section-heading">What takes shape here.</h2>
+
+      <p class="section-intro">
+        Creative services designed to help products, ideas, and
+        experiences communicate with greater visual intention.
+      </p>
+
       <div class="service-grid">
+
         <div class="service">
           <div class="eyebrow">01</div>
           <h3>Visual Production</h3>
-          <p>Product visuals, promotional assets, and visual comparisons.</p>
+          <p>
+            Product-focused visuals, promotional video concepts,
+            motion-led assets, and visual comparisons.
+          </p>
         </div>
+
         <div class="service">
           <div class="eyebrow">02</div>
           <h3>Technology Storytelling</h3>
-          <p>Conceptual reviews, product narratives, and explainers.</p>
+          <p>
+            Product narratives, conceptual reviews, feature
+            explainers, and editorial-style presentations.
+          </p>
         </div>
+
         <div class="service">
           <div class="eyebrow">03</div>
           <h3>Creative Campaigns</h3>
-          <p>Visual concepts and connected creative campaign assets.</p>
+          <p>
+            Campaign concepts, product launch visuals, digital
+            promotional assets, and connected creative ideas.
+          </p>
         </div>
+
         <div class="service">
           <div class="eyebrow">04</div>
           <h3>Creative Direction</h3>
-          <p>Visual worlds, brand concepts, and creative development.</p>
+          <p>
+            Visual concepts, art direction, brand exploration,
+            and the development of distinctive creative worlds.
+          </p>
         </div>
+
       </div>
     </section>
+
+    <section class="section approach" id="about">
+      <div>
+        <div class="eyebrow">03 / The approach</div>
+        <h2 class="section-heading">Curiosity is part of the process.</h2>
+      </div>
+
+      <div class="approach-copy">
+        <p>
+          VELVET FORM is built around the belief that products can
+          be presented as more than a list of features. Design,
+          atmosphere, function, and the experience surrounding an
+          object all contribute to its story.
+        </p>
+
+        <p>
+          The practice is interested in exploring those details:
+          how something looks, how it works, what makes it distinct,
+          and how thoughtful creative choices can help an audience
+          connect with it.
+        </p>
+
+        <p>
+          The work is developing through independent concepts,
+          visual experiments, and opportunities to collaborate
+          with brands and creative teams.
+        </p>
+      </div>
+    </section>
+
+    <section class="collaborate" id="contact">
+      <div class="eyebrow">04 / Brand partnerships & creative inquiries</div>
+
+      <h2 class="section-heading">
+        Let's explore what your product could become.
+      </h2>
+
+      <p>
+        VELVET FORM is open to product seeding, gifted product
+        exploration, paid creative collaborations, and select
+        brand partnerships. Have a product or an idea in mind?
+        Let's start a conversation.
+      </p>
+
+      <div class="button-row">
+        <a class="outline" href="mailto:shamelesslyfaceless@gmail.com">
+          Start a conversation ↗
+        </a>
+      </div>
+    </section>
+
   </main>
 
-  <footer id="contact">
+  <footer>
     <div>
       <div class="logo">VELVET FORM</div>
-      <p>An independent creative house.</p>
+      <p>Independent creative practice.</p>
+      <div class="footer-note">
+        Visual culture · Product storytelling · Creative production
+      </div>
     </div>
+
     <div>
-      <div class="eyebrow">Start a conversation</div>
-      <p>For creative projects and brand inquiries,<br>get in touch.</p>
-      <p>Contact details coming soon.</p>
+      <div class="eyebrow">Creative services & partnerships</div>
+      <p>
+        Product seeding<br>
+        Creative collaborations<br>
+        Visual production<br>
+        Brand inquiries
+      </p>
     </div>
   </footer>
 
