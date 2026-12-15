@@ -1,0 +1,432 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SUSO | Project Management Case Study</title>
+  <meta name="description" content="An independent technology brand concept demonstrating project planning, creative production, coordination, and project closure.">
+
+  <style>
+    :root {
+      --navy: #111827;
+      --panel: #202b40;
+      --cyan: #16c8e8;
+      --lime: #c4f15a;
+      --white: #f7f8fb;
+      --muted: #bdc6d4;
+      --line: rgba(255,255,255,.15);
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--navy);
+      color: var(--white);
+      font-family: Arial, Helvetica, sans-serif;
+      line-height: 1.6;
+    }
+
+    a { color: var(--cyan); }
+
+    .container {
+      width: min(1120px, 90%);
+      margin: auto;
+    }
+
+    header {
+      padding: 24px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 3px;
+    }
+
+    .hero {
+      padding: 100px 0 70px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .eyebrow {
+      color: var(--cyan);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 13px;
+      font-weight: bold;
+    }
+
+    h1 {
+      font-size: clamp(48px, 9vw, 100px);
+      line-height: 1;
+      margin: 15px 0;
+      letter-spacing: -4px;
+    }
+
+    h2 {
+      font-size: clamp(27px, 4vw, 42px);
+      line-height: 1.15;
+      margin: 10px 0 20px;
+    }
+
+    h3 { margin-bottom: 8px; }
+
+    .hero h1 span { color: var(--cyan); }
+
+    .intro {
+      color: var(--muted);
+      font-size: 19px;
+      max-width: 720px;
+    }
+
+    .meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .tag {
+      border: 1px solid var(--line);
+      padding: 8px 13px;
+      border-radius: 30px;
+      font-size: 12px;
+      letter-spacing: 1px;
+    }
+
+    section { padding: 70px 0; }
+
+    .section-heading {
+      margin-bottom: 30px;
+      max-width: 760px;
+    }
+
+    .section-heading p,
+    .card p,
+    .body-copy {
+      color: var(--muted);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 25px;
+    }
+
+    .card .number {
+      color: var(--cyan);
+      font-size: 13px;
+      letter-spacing: 2px;
+    }
+
+    .visual-placeholder {
+      min-height: 190px;
+      border: 1px dashed rgba(255,255,255,.35);
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      padding: 20px;
+      margin-bottom: 18px;
+      background: linear-gradient(135deg, #18243a, #263750);
+      color: var(--muted);
+    }
+
+    .wide { grid-column: 1 / -1; }
+
+    .phase {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 20px;
+      padding: 20px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .phase strong { color: var(--cyan); }
+
+    .document-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .document {
+      padding: 16px;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: rgba(255,255,255,.03);
+    }
+
+    .document span {
+      color: var(--lime);
+      font-size: 12px;
+      display: block;
+      margin-bottom: 5px;
+    }
+
+    .assessment {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 20px;
+    }
+
+    .assessment th,
+    .assessment td {
+      text-align: left;
+      padding: 15px;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .assessment th { color: var(--cyan); }
+
+    .outcome {
+      border-left: 4px solid var(--lime);
+      padding: 22px 25px;
+      background: var(--panel);
+      border-radius: 0 12px 12px 0;
+    }
+
+    footer {
+      padding: 35px 0;
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    @media (max-width: 700px) {
+      .grid, .document-list { grid-template-columns: 1fr; }
+      .wide { grid-column: auto; }
+      .phase { grid-template-columns: 1fr; gap: 5px; }
+      .assessment { font-size: 13px; }
+      .assessment th, .assessment td { padding: 10px 6px; }
+      h1 { letter-spacing: -2px; }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="container brand">VELVET FORM</div>
+</header>
+
+<main>
+
+  <div class="container hero">
+    <div class="eyebrow">Independent Project Case Study / 2026</div>
+    <h1>SU<span>SO</span></h1>
+    <h2>A Connected Technology Brand Concept</h2>
+    <p class="intro">
+      An independently developed fictional technology brand project
+      exploring product identity, visual storytelling, creative production,
+      and structured project management.
+    </p>
+    <div class="meta">
+      <span class="tag">PROJECT PLANNING</span>
+      <span class="tag">CREATIVE DIRECTION</span>
+      <span class="tag">PRODUCTION COORDINATION</span>
+      <span class="tag">PROJECT CLOSURE</span>
+    </div>
+  </div>
+
+  <section>
+    <div class="container">
+      <div class="section-heading">
+        <div class="eyebrow">01 / Project Overview</div>
+        <h2>One connected vision.</h2>
+        <p>
+          SUSO was developed as a fictional technology brand with three
+          imagined product categories: a smartphone, headphones, and a laptop.
+          The objective was to create a cohesive visual direction and a set
+          of product-marketing concepts.
+        </p>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <div class="number">PROJECT OBJECTIVE</div>
+          <h3>Develop a cohesive brand concept.</h3>
+          <p>Create a connected product identity and communicate it through
+          organized creative deliverables.</p>
+        </div>
+        <div class="card">
+          <div class="number">PROJECT ROLE</div>
+          <h3>Independent Project Lead</h3>
+          <p>Responsible for planning, creative direction, production
+          coordination, deliverable review, and closure.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-heading">
+        <div class="eyebrow">02 / Creative Deliverables</div>
+        <h2>From concept to presentation.</h2>
+        <p>Selected visual outputs produced during the project.</p>
+      </div>
+
+      <div class="grid">
+        <div class="card">
+          <div class="visual-placeholder">Insert SUSO Product Family image</div>
+          <h3>Product Family</h3>
+          <p>Three connected fictional product concepts: SUSO ONE,
+          SUSO AIR, and SUSO PRO.</p>
+        </div>
+
+        <div class="card">
+          <div class="visual-placeholder">Insert SUSO ONE Launch image</div>
+          <h3>Product Launch Concept</h3>
+          <p>Promotional messaging and visual storytelling for the
+          SUSO ONE smartphone concept.</p>
+        </div>
+
+        <div class="card">
+          <div class="visual-placeholder">Insert SUSO PRO First Look image</div>
+          <h3>Editorial Product Review</h3>
+          <p>A fictional product-review presentation exploring the
+          SUSO PRO laptop concept.</p>
+        </div>
+
+        <div class="card">
+          <div class="visual-placeholder">Insert SUSO ONE Comparison image</div>
+          <h3>Product Comparison</h3>
+          <p>A visual comparison of SUSO ONE and SUSO ONE+ product
+          positioning.</p>
+        </div>
+
+        <div class="card wide">
+          <div class="visual-placeholder">Insert Beyond the Product image</div>
+          <h3>Brand Positioning</h3>
+          <p>A broader presentation of the creative services and
+          promotional direction associated with the SUSO concept.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-heading">
+        <div class="eyebrow">03 / Project Management</div>
+        <h2>Organizing the work.</h2>
+        <p>The creative project was structured into manageable phases.</p>
+      </div>
+
+      <div class="phase">
+        <strong>INITIATION</strong>
+        <div>Defined the project purpose, objectives, and concept.</div>
+      </div>
+      <div class="phase">
+        <strong>PLANNING</strong>
+        <div>Established scope, deliverables, work breakdown,
+        schedule, resources, and risks.</div>
+      </div>
+      <div class="phase">
+        <strong>EXECUTION</strong>
+        <div>Developed the brand direction and produced the
+        creative deliverables.</div>
+      </div>
+      <div class="phase">
+        <strong>MONITORING</strong>
+        <div>Used deliverable tracking and quality requirements
+        to assess project progress and outputs.</div>
+      </div>
+      <div class="phase">
+        <strong>CLOSURE</strong>
+        <div>Evaluated completion, documented limitations,
+        and identified lessons learned.</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-heading">
+        <div class="eyebrow">04 / Project Documentation</div>
+        <h2>The management behind the work.</h2>
+        <p>Supporting documents developed for this project-management
+        case study.</p>
+      </div>
+
+      <div class="document-list">
+        <div class="document"><span>01</span>Project Charter</div>
+        <div class="document"><span>02</span>Scope Statement</div>
+        <div class="document"><span>03</span>Work Breakdown Structure</div>
+        <div class="document"><span>04</span>Schedule & Milestone Plan</div>
+        <div class="document"><span>05</span>Resource Management Plan</div>
+        <div class="document"><span>06</span>Risk Management Plan</div>
+        <div class="document"><span>07</span>Quality Management Plan</div>
+        <div class="document"><span>08</span>Deliverables Register & Tracker</div>
+        <div class="document"><span>09</span>Project Closure Report</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="section-heading">
+        <div class="eyebrow">05 / Project Closure</div>
+        <h2>Evaluating the outcome.</h2>
+        <p>Recorded responses from the project closure assessment.</p>
+      </div>
+
+      <table class="assessment">
+        <thead>
+          <tr><th>Assessment</th><th>Result</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Original objective achieved</td><td>Yes</td></tr>
+          <tr><td>Original creative deliverables produced</td><td>Yes</td></tr>
+          <tr><td>Quality review completed</td><td>Partially</td></tr>
+          <tr><td>Completed within original timeline</td><td>Yes</td></tr>
+          <tr><td>Files and deliverables organized</td><td>Partially</td></tr>
+        </tbody>
+      </table>
+
+      <div class="outcome" style="margin-top:30px">
+        <h3>Lessons Learned</h3>
+        <p>
+          The closure assessment identified opportunities to strengthen
+          quality-review checkpoints and project-file organization.
+          These improvements will inform future creative production
+          and project coordination workflows.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="container">
+      <div class="eyebrow">Project Classification</div>
+      <h2>Independent fictional concept project.</h2>
+      <p class="body-copy">
+        SUSO is not a real manufactured product line or commercial client
+        engagement. This case study demonstrates independent project
+        planning, creative production, coordination, documentation,
+        and closure practices.
+      </p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="container">
+    VELVET FORM · SUSO PROJECT CASE STUDY · 2026
+  </div>
+</footer>
+
+</body>
+</html>
